@@ -1,97 +1,39 @@
-
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import ProjectCard from './projects/ProjectCard';
-import ProjectFilter from './projects/ProjectFilter';
-import { projectsData, allCategories } from './projects/projectsData';
-import type { Project } from './projects/types';
+import { Badge } from '@/components/ui/badge';
+import { content } from '@/content';
 
-const Projects = () => {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [visibleProjects, setVisibleProjects] = useState<Project[]>(projectsData);
-
-  const filterProjects = (category: string) => {
-    setActiveCategory(category);
-    if (category === "All") {
-      // Create a fresh copy of the projectsData array to ensure state update
-      setVisibleProjects(projectsData);
-    } else {
-      const filtered = projectsData.filter(project => project.category.includes(category));
-      setVisibleProjects(filtered);
-    }
-  };
-  
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1,
-      transition: { 
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: { y: 0, opacity: 1 }
-  };
-
-  return (
-    <section id="projects" className="py-20 bg-background">
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="text-center mb-12">
-          <motion.h2 
+const Projects = () => (
+  <section id="projects" className="py-20">
+    <div className="container mx-auto px-4 md:px-12">
+      <h2 className="text-4xl font-bold text-gradient mb-12 text-center">Projects</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {content.projects.map((p, i) => (
+          <motion.article
+            key={p.name}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-4xl font-bold text-gradient mb-4"
+            transition={{ duration: 0.5, delay: i * 0.05 }}
+            className="glass-card rounded-xl p-6 flex flex-col"
           >
-            My Projects
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg text-foreground/80 max-w-2xl mx-auto"
-          >
-            Here are some of my recent projects. Each one was built with careful attention to user experience and code quality.
-          </motion.p>
-        </div>
-
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          <ProjectFilter 
-            categories={allCategories}
-            activeCategory={activeCategory}
-            onCategoryChange={filterProjects}
-          />
-        </motion.div>
-
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {visibleProjects.map((project) => (
-            <motion.div 
-              key={project.id}
-              variants={itemVariants}
-            >
-              <ProjectCard project={project} />
-            </motion.div>
-          ))}
-        </motion.div>
+            <div className="flex items-start justify-between gap-4">
+              <h3 className="text-xl font-bold">{p.name}</h3>
+              <span className="shrink-0 rounded-full border border-white/15 px-2.5 py-0.5 text-xs text-foreground/60">{p.status}</span>
+            </div>
+            <p className="mt-2 text-foreground/80">{p.summary}</p>
+            <ul className="mt-3 space-y-1.5 text-sm text-foreground/60 list-disc pl-5">
+              {p.points.map((pt) => <li key={pt}>{pt}</li>)}
+            </ul>
+            <div className="mt-auto pt-4 flex flex-wrap gap-2">
+              {p.tags.map((t) => (
+                <Badge key={t} variant="outline" className="border-white/20 text-foreground/70">{t}</Badge>
+              ))}
+            </div>
+          </motion.article>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Projects;

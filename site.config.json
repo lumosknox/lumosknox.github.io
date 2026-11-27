@@ -1,0 +1,8 @@
+{
+  "main": "portfolio1",
+  "designs": {
+    "portfolio1": "Dark gradient (React) — the original site, rebuilt with real content",
+    "portfolio2": "Editorial light — recruiter-first: quick facts, metric cards, timeline",
+    "portfolio3": "Terminal dark — compact one-column, monospace accents"
+  }
+}

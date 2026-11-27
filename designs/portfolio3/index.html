@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Madhav Kode · Full-Stack AI Product Engineer</title>
+  <meta name="description" content="Madhav Kode, full-stack AI product engineer in Tampa, FL. TypeScript, React, Node.js, Python and AWS; LLM agents, RAG and evals." />
+  <link rel="canonical" href="https://www.madhavkode.com/" />
+  <link rel="icon" href="/shared/favicon.ico" />
+  <meta property="og:title" content="Madhav Kode · Full-Stack AI Product Engineer" />
+  <meta property="og:image" content="https://www.madhavkode.com/shared/me.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="intro">
+      <img class="avatar" data-src="photoSquare" alt="Madhav Kode" width="96" height="96" />
+      <div>
+        <p class="prompt">$ whoami</p>
+        <h1 data-bind="name"></h1>
+        <p class="role" data-bind="title"></p>
+        <p class="status"><span class="dot"></span> <span data-bind="openTo"></span></p>
+      </div>
+    </header>
+
+    <p class="tagline" data-bind="tagline"></p>
+
+    <nav class="links" aria-label="Links">
+      <a data-href="mailto">email</a>
+      <a data-href="linkedin" target="_blank" rel="noopener">linkedin</a>
+      <a data-href="github" target="_blank" rel="noopener">github</a>
+      <a data-href="resume" target="_blank" rel="noopener">resume.pdf</a>
+    </nav>
+
+    <section>
+      <h2><span class="hash">##</span> impact</h2>
+      <div id="metrics" class="metrics"></div>
+    </section>
+
+    <section>
+      <h2><span class="hash">##</span> experience</h2>
+      <div id="experience"></div>
+    </section>
+
+    <section>
+      <h2><span class="hash">##</span> projects</h2>
+      <div id="projects"></div>
+    </section>
+
+    <section>
+      <h2><span class="hash">##</span> stack</h2>
+      <dl id="skills" class="kv"></dl>
+    </section>
+
+    <section>
+      <h2><span class="hash">##</span> education &amp; recognition</h2>
+      <ul id="edu" class="list"></ul>
+    </section>
+
+    <section class="contact">
+      <h2><span class="hash">##</span> contact</h2>
+      <p class="muted"><span data-bind="location"></span> · <span data-bind="relocation"></span></p>
+      <p class="cmd">
+        <span class="prompt">$</span> <a data-href="mailto" data-bind="email"></a>
+        <button type="button" id="copy">copy</button>
+      </p>
+    </section>
+
+    <footer>© <span id="year"></span> Madhav Kode</footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

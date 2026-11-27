@@ -1,0 +1,152 @@
+{
+  "name": "Madhav Kode",
+  "title": "Full-Stack AI Product Engineer",
+  "tagline": "I build full-stack products with practical AI inside them: LLM agents, RAG and the evals that keep them honest.",
+  "summary": "Full-stack product engineer with 5+ years, most recently in gov tech at CentralSquare, owning workflow features end to end for a payments SaaS used by 250+ local governments, from conversations with city staff to launch and iteration. I ship across TypeScript/React, Node.js, Python, PostgreSQL and AWS. Previously 3+ years at Deloitte delivering for a Fortune 100 client.",
+  "openTo": "Full-Stack, AI Product and Forward-Deployed Engineer roles in the US",
+  "location": "Tampa, FL",
+  "relocation": "Remote or relocation (US)",
+  "email": "madhavkode26@gmail.com",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/madhavkode/",
+    "github": "https://github.com/lumosknox",
+    "resume": "/shared/Madhav_Kode_Resume.pdf"
+  },
+  "photo": "/shared/me.jpg",
+  "photoSquare": "/shared/me-square.jpg",
+  "facts": [
+    { "label": "Now", "value": "Open to new roles" },
+    { "label": "Experience", "value": "5+ years · CentralSquare, Deloitte" },
+    { "label": "Education", "value": "MS Computer Science, USF" },
+    { "label": "Location", "value": "Tampa, FL · remote or relocation" },
+    { "label": "Targeting", "value": "Full-Stack · AI Product · FDE" }
+  ],
+  "metrics": [
+    { "value": "250+", "label": "municipalities on the payments platform I shipped features for" },
+    { "value": "200+", "label": "production changes in my first 3 months" },
+    { "value": "~30%", "label": "faster first-pass triage with Claude + MCP agents and RAG" },
+    { "value": "5,000+", "label": "TLS certificates migrated with zero unplanned outages" },
+    { "value": "300K+", "label": "endpoints covered by that migration" },
+    { "value": "20,000+", "label": "employees using self-service workflows I shipped" }
+  ],
+  "experience": [
+    {
+      "role": "Software Developer",
+      "org": "CentralSquare Technologies",
+      "dates": "Sep 2025 – Nov 2026",
+      "points": [
+        "Owned features end to end on a 15-application public-sector payments platform serving 250+ municipalities; 200+ production changes in 3 months.",
+        "Built AI triage agents on Claude with MCP tool calling into tickets, code and docs, plus a Python RAG assistant over a 71-article knowledge base, cutting first-pass triage time ~30%.",
+        "Wrote Python evals scoring LLM output against golden answers and guardrails, so every prompt or model change was measured before reaching users.",
+        "Engineered autopay and recurring-payment enrollment with back-end payment-method verification, meeting PCI DSS and autopay rules.",
+        "Introduced Kafka payment-status events with AWS Lambda reconciliation, cutting missed payment notifications ~30%.",
+        "Architected configuration-driven UI layers that let one codebase serve 250+ clients without forks."
+      ]
+    },
+    {
+      "role": "Software Developer Intern",
+      "org": "CentralSquare Technologies",
+      "dates": "Jun 2025 – Aug 2025",
+      "points": [
+        "Built a React + TypeScript admin tool on a Node.js/Express API so support teams manage per-client configuration without redeploys.",
+        "Started the shared Blazor component library and Python (FastAPI) data-validation utilities for the Java to .NET migration."
+      ]
+    },
+    {
+      "role": "Graduate Research Assistant",
+      "org": "University of South Florida · U.S. Army Research Laboratory",
+      "dates": "Apr 2024 – Aug 2024",
+      "points": [
+        "Implemented a power-efficient UMAC variant in C for embedded systems and benchmarked it against standard MACs.",
+        "Built Go pipelines validating AES (CBC, GCM, CTR) with the NIST SP 800-22 randomness suite; Docker + GitLab CI cut setup time 30%."
+      ]
+    },
+    {
+      "role": "Solution Delivery Advisor · Platform Engineering",
+      "org": "Deloitte",
+      "dates": "Apr 2023 – Jul 2023",
+      "points": [
+        "Owned the certificate-lifecycle product for a Fortune 100 client, gathering requirements from 200+ application teams.",
+        "Led migration of 5,000+ SSL/TLS certificates to a new CA in 3 months across 300,000+ endpoints with zero unplanned outages."
+      ]
+    },
+    {
+      "role": "Solution Delivery Associate · Secure Software Engineering",
+      "org": "Deloitte",
+      "dates": "May 2022 – Apr 2023",
+      "points": [
+        "Shipped self-service request workflows and a knowledge base used by 20,000+ employees.",
+        "Python and PowerShell automation removed 250+ hours of manual work per year; resolved 200+ production incidents ahead of SLA."
+      ]
+    },
+    {
+      "role": "Solution Delivery Analyst · Software Engineering",
+      "org": "Deloitte",
+      "dates": "Aug 2020 – May 2022",
+      "points": [
+        "Built internal tools end to end with Spring Boot REST APIs and Angular on MySQL and MongoDB.",
+        "Redesigned the certificate request workflow with its users, cutting ticket resolution time 30%; RPA cut a 200-hour workflow to 1 hour."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Payflow",
+      "status": "In progress",
+      "summary": "Event-driven payments service with a RAG assistant over its runbooks.",
+      "points": [
+        "Kafka payment events with idempotent consumers and Redis cache-aside reads behind a Node.js API.",
+        "RAG assistant over runbooks (pgvector, LangChain, local Qwen) with a Python retrieval-quality eval."
+      ],
+      "tags": ["Node.js", "Kafka", "Redis", "pgvector", "LangChain", "Python"],
+      "links": []
+    },
+    {
+      "name": "Local LLM Inference Lab",
+      "status": "In progress",
+      "summary": "Self-hosted quantized open models on Apple Silicon and a dedicated AMD GPU node.",
+      "points": [
+        "OpenAI-compatible APIs serving quantized models; Q4 vs Q5 benchmarks for tokens/sec, latency and answer quality.",
+        "Model routing with automatic fallback across the local GPU node, Apple Silicon and hosted APIs."
+      ],
+      "tags": ["Python", "LLM serving", "Quantization", "Benchmarks"],
+      "links": []
+    },
+    {
+      "name": "AI triage agents (CentralSquare)",
+      "status": "Internal",
+      "summary": "Claude agents with MCP tool calling into tickets, code and docs, plus a RAG assistant.",
+      "points": [
+        "~30% faster first-pass triage; every prompt or model change gated by Python evals against golden answers."
+      ],
+      "tags": ["Claude", "MCP", "RAG", "Evals", "Python"],
+      "links": []
+    },
+    {
+      "name": "Embedded crypto research (USF · ARL)",
+      "status": "Research",
+      "summary": "Power-efficient UMAC in C and Go validation pipelines for AES with NIST SP 800-22.",
+      "points": [
+        "Benchmarked throughput and power on embedded targets; automated runs with Docker and GitLab CI."
+      ],
+      "tags": ["C", "Go", "Cryptography", "Docker"],
+      "links": []
+    }
+  ],
+  "skills": [
+    { "group": "Languages", "items": ["TypeScript", "JavaScript", "Python", "SQL", "Java", "C#", "Go"] },
+    { "group": "Front end", "items": ["React", "Redux", "Next.js", "Blazor", "Angular", "WCAG accessibility"] },
+    { "group": "Back end", "items": ["Node.js", "Express", "REST APIs", ".NET 8 / ASP.NET Core", "Spring Boot", "Kafka"] },
+    { "group": "AI & LLMs", "items": ["Claude", "OpenAI", "Agents & MCP", "RAG", "pgvector", "LangChain", "Evals"] },
+    { "group": "Cloud & data", "items": ["AWS (Lambda, EC2, S3, RDS)", "Docker", "Kubernetes", "CI/CD", "PostgreSQL", "SQL Server", "MongoDB", "Redis"] }
+  ],
+  "education": [
+    { "degree": "MS in Computer Science", "school": "University of South Florida, Tampa", "dates": "2023 – 2025" },
+    { "degree": "B.Tech in Computer Science", "school": "JNT University, Hyderabad", "dates": "2016 – 2020" }
+  ],
+  "recognition": [
+    "Deloitte Outstanding Performance Award (2022)",
+    "Microsoft Certified: Azure Fundamentals (AZ-900)",
+    "ISC2 Certified in Cybersecurity (CC)"
+  ]
+}

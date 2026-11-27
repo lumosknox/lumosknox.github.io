@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Madhav Kode · Full-Stack AI Product Engineer</title>
+  <meta name="description" content="Madhav Kode, full-stack AI product engineer in Tampa, FL. TypeScript, React, Node.js, Python and AWS; LLM agents, RAG and evals." />
+  <link rel="canonical" href="https://www.madhavkode.com/" />
+  <link rel="icon" href="/shared/favicon.ico" />
+  <meta property="og:title" content="Madhav Kode · Full-Stack AI Product Engineer" />
+  <meta property="og:image" content="https://www.madhavkode.com/shared/me.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top">Madhav Kode</a>
+      <nav aria-label="Main">
+        <a href="#impact">Impact</a>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact" class="nav-cta">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div>
+        <p class="pill"><span class="dot"></span><span data-bind="openToShort">Open to new roles</span></p>
+        <h1 data-bind="tagline"></h1>
+        <p class="lede"><span data-bind="title"></span> · <span data-bind="location"></span></p>
+        <div class="actions">
+          <a class="btn primary" data-href="mailto">Email me</a>
+          <a class="btn" data-href="resume" target="_blank" rel="noopener">Resume (PDF)</a>
+          <a class="btn ghost" data-href="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <img class="portrait" data-src="photo" alt="Madhav Kode" width="300" height="400" />
+    </section>
+
+    <section class="wrap facts" aria-label="Quick facts"><dl id="facts"></dl></section>
+
+    <section id="impact" class="wrap section">
+      <h2>Impact, in numbers</h2>
+      <div id="metrics" class="metrics"></div>
+    </section>
+
+    <section id="work" class="wrap section">
+      <h2>Selected work</h2>
+      <div id="projects" class="cards"></div>
+    </section>
+
+    <section id="experience" class="wrap section">
+      <h2>Experience</h2>
+      <ol id="timeline" class="timeline"></ol>
+    </section>
+
+    <section class="wrap section split">
+      <div>
+        <h2>Stack</h2>
+        <div id="skills"></div>
+      </div>
+      <div>
+        <h2>Education</h2>
+        <ul id="education" class="plain"></ul>
+        <h2 class="mt">Recognition</h2>
+        <ul id="recognition" class="plain"></ul>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap section contact">
+      <h2>Let's talk</h2>
+      <p data-bind="summary" class="muted"></p>
+      <div class="email-row">
+        <a class="email" data-href="mailto" data-bind="email"></a>
+        <button type="button" class="btn" id="copy">Copy</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>© <span id="year"></span> Madhav Kode</span>
+    <a data-href="github" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

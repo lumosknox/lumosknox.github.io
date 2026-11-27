@@ -1,6 +1,6 @@
-// Builds every design into dist/<name>/ and copies the main one (site.config.json "main") to dist/.
-//   portfolio1      -> React app at the repo root (vite build, base /portfolio1/)
-//   designs/<name>/ -> static designs, copied as-is
+// Builds every design in designs/ into dist/<name>/ and copies the main one (site.config.json "main") to dist/.
+//   designs/<name>/ with a package.json -> npm ci (if needed) + npm run build, its dist/ is published
+//   designs/<name>/ without one         -> static, copied as-is
 // Shared files (photo, resume, profile.json) are published at /shared/.
 import { execSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -11,10 +11,19 @@ const dist = join(root, "dist");
 const config = JSON.parse(readFileSync(join(root, "site.config.json"), "utf8"));
 
 rmSync(dist, { recursive: true, force: true });
-execSync("npx vite build", { cwd: root, stdio: "inherit" });
+mkdirSync(dist, { recursive: true });
 
-for (const name of readdirSync(join(root, "designs"))) {
-  if (name.startsWith("portfolio")) cpSync(join(root, "designs", name), join(dist, name), { recursive: true });
+for (const name of readdirSync(join(root, "designs")).filter((d) => /^portfolio\d+$/.test(d))) {
+  const dir = join(root, "designs", name);
+  if (existsSync(join(dir, "package.json"))) {
+    console.log(`\n== ${name}: building`);
+    if (!existsSync(join(dir, "node_modules"))) execSync("npm ci --no-audit --no-fund", { cwd: dir, stdio: "inherit" });
+    execSync("npm run build", { cwd: dir, stdio: "inherit" });
+    cpSync(join(dir, "dist"), join(dist, name), { recursive: true });
+  } else {
+    console.log(`== ${name}: static`);
+    cpSync(dir, join(dist, name), { recursive: true });
+  }
 }
 
 cpSync(join(root, "shared"), join(dist, "shared"), { recursive: true });
@@ -28,7 +37,7 @@ if (!designs.includes(config.main)) {
   throw new Error(`site.config.json "main" is "${config.main}", but the designs are: ${designs.join(", ")}`);
 }
 // Main design at the root. Static designs use relative paths for their own files and /shared/ for shared ones,
-// and portfolio1 references /portfolio1/assets/, so copying the folder works for both.
+// and built designs reference /<name>/assets/, so copying the folder works for both.
 cpSync(join(dist, config.main), dist, { recursive: true });
 
 // /designs/ gallery to compare designs (not indexed).

@@ -113,8 +113,8 @@
       "links": []
     },
     {
-      "name": "AI triage agents (CentralSquare)",
-      "status": "Internal",
+      "name": "AI triage agents",
+      "status": "Production",
       "summary": "Claude agents with MCP tool calling into tickets, code and docs, plus a RAG assistant.",
       "points": [
         "~30% faster first-pass triage; every prompt or model change gated by Python evals against golden answers."
